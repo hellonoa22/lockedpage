@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Locked Page</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: #eee;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    #container {
+        text-align: center;
+    }
+    #secretContent {
+        display: none;
+        margin-top: 20px;
+        padding: 20px;
+        border: 1px solid #555;
+        background: #222;
+    }
+    input {
+        padding: 8px;
+        font-size: 16px;
+    }
+    button {
+        padding: 8px 12px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div id="container">
+    <h1>Enter Access Code</h1>
+    <input id="codeInput" type="password" placeholder="Enter code">
+    <button onclick="checkCode()">Unlock</button>
+
+    <div id="secretContent">
+        <h2>correct code entered. </h2>
+        <p>return to channing for your next clue.</p>
+    </div>
+</div>
+
+<script>
+    const correctCode = "9722"; // ← change this to your desired code
+
+    function checkCode() {
+        const input = document.getElementById("codeInput").value;
+        if (input === correctCode) {
+            document.getElementById("secretContent").style.display = "block";
+        } else {
+            alert("Incorrect code.");
+        }
+    }
+</script>
+
+</body>
+</html>
